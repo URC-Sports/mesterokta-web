@@ -11,7 +11,7 @@ export default async function Home() {
     <p className="lead">Det sosiale formatet for bedrifter, klubber og vennegjenger flere steder gjennom sesongen. Fem etapper, poeng og trøyer.</p>
     <div className="cards" style={{ marginTop: 24 }}>
       {cards.map(c => (
-        <a className="card" href={`/${c.path}`} key={c.slug}>
+        <a className="card" href={c.status === 'historikk' && c.season ? `/mo${String(c.season).slice(2)}/${c.path}` : `/${c.path}`} key={c.slug}>
           <div className="img" style={c.photo_path ? { backgroundImage: `url(${mediaUrl(c.photo_path)})` } : {}} />
           <div className="c">
             <div className="loc">{[c.location?.name ?? c.location_name, c.location?.city ?? c.city].filter(Boolean).join(', ')}</div>
